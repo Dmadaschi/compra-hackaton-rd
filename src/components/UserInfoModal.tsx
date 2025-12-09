@@ -51,7 +51,7 @@ export function UserInfoModal({ initialData, onClose, onSave }: UserInfoModalPro
     return numbers.length >= 10 && numbers.length <= 11;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     const newErrors = {
@@ -75,19 +75,6 @@ export function UserInfoModal({ initialData, onClose, onSave }: UserInfoModalPro
     setErrors(newErrors);
 
     if (!newErrors.cpf && !newErrors.nome && !newErrors.telefone) {
-      try {
-        // Enviar dados para o webhook
-        await fetch('https://vitat.app.n8n.cloud/webhook-test/payment-event', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(formData),
-        });
-      } catch (error) {
-        console.error('Erro ao enviar dados para o webhook:', error);
-      }
-      
       onSave(formData);
     }
   };

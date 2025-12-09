@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, X } from 'lucide-react';
 import { UserInfoModal } from './components/UserInfoModal';
+import React from 'react';
 
 export default function App() {
   const [selectedPayment, setSelectedPayment] = useState('nupay');
@@ -18,6 +19,38 @@ export default function App() {
   };
 
   const hasUserInfo = userInfo.cpf && userInfo.nome && userInfo.telefone;
+
+  const removeMask = (value: string) => {
+    return value.replace(/\D/g, '');
+  };
+
+  const handleFinalizePurchase = async () => {
+    if (!hasUserInfo) {
+      setShowUserModal(true);
+      return;
+    }
+
+    try {
+      // Formatar dados removendo máscaras
+      const payload = {
+        cpf: removeMask(userInfo.cpf),
+        nome: userInfo.nome,
+        telefone: removeMask(userInfo.telefone),
+        produto: 'Mounjaro Tirzepatida 2,5mg Solução Injetável 0,5ml + 4 Canetas Aplicadoras'
+      };
+
+      // Enviar dados para o webhook
+      await fetch('https://vitat.app.n8n.cloud/webhook-test/payment-event', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+    } catch (error) {
+      console.error('Erro ao enviar dados para o webhook:', error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -207,7 +240,10 @@ export default function App() {
                 <div className="text-sm text-gray-500 mb-1">Valor (com entrega)</div>
                 <div className="text-2xl">R$ 1.406,75</div>
               </div>
-              <button className="bg-teal-700 text-white px-8 py-3 rounded-full hover:bg-teal-800 transition-colors">
+              <button 
+                onClick={handleFinalizePurchase}
+                className="bg-teal-700 text-white px-8 py-3 rounded-full hover:bg-teal-800 transition-colors"
+              >
                 Finalizar Compra
               </button>
             </div>
