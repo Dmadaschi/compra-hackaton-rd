@@ -75,17 +75,6 @@ export default function App() {
         <div className="flex-1 px-4 pb-24">
           <h1 className="mb-6">Como deseja pagar?</h1>
 
-          {/* Cupom Section */}
-          <div className="bg-gray-50 rounded-lg p-4 mb-6 flex items-center justify-between">
-            <div>
-              <div>Cupom de desconto</div>
-              <div className="text-gray-500 text-sm">Tem cupom? Ative aqui!</div>
-            </div>
-            <button className="px-6 py-2 bg-white rounded-lg border border-gray-200">
-              Inserir
-            </button>
-          </div>
-
           {/* User Info Button */}
           <button
             onClick={() => setShowUserModal(true)}
@@ -184,35 +173,6 @@ export default function App() {
                 )}
               </div>
             </button>
-
-            {/* Nupay */}
-            <div>
-              <button
-                onClick={() => setSelectedPayment('nupay')}
-                className={`w-full border rounded-t-lg p-4 flex items-center justify-between transition-all ${
-                  selectedPayment === 'nupay' ? 'border-purple-600' : 'border-gray-200'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="text-2xl">nu</div>
-                  <span>Nupay</span>
-                </div>
-                <div className={`w-5 h-5 rounded-full border-2 ${
-                  selectedPayment === 'nupay' ? 'border-purple-600' : 'border-gray-300'
-                }`}>
-                  {selectedPayment === 'nupay' && (
-                    <div className="w-full h-full rounded-full bg-purple-600 scale-50" />
-                  )}
-                </div>
-              </button>
-              
-              {selectedPayment === 'nupay' && (
-                <div className="bg-purple-700 text-white p-6 rounded-b-lg">
-                  <div className="text-3xl mb-2">NUPay</div>
-                  <div className="text-sm opacity-90">Mais rápido, fácil e seguro</div>
-                </div>
-              )}
-            </div>
           </div>
         </div>
 
